@@ -1,0 +1,5 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}GAME KURDU{% endblock %}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"></head><body>
+<nav class="nav"><a class="brand" href="/">🐺 GAME <span>KURDU</span></a><div class="navlinks"><a href="/games">Oyunlar</a><a href="/leaderboard">Sıralama</a>{% if user %}<a href="/chat">Sohbet</a><a href="/profile">Profil</a>{% if user.is_admin %}<a href="/admin">Yönetim</a>{% endif %}<a class="navbtn" href="/logout">Çıkış</a>{% else %}<a href="/login">Giriş</a><a class="navbtn" href="/register">Üye ol</a>{% endif %}</div></nav>
+<main class="wrap">{% with items=get_flashed_messages(with_categories=true) %}{% for cat,msg in items %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>🐺 GAME KURDU · Oyna, sohbet et, rekabet et.</footer>{% block scripts %}{% endblock %}</body></html>

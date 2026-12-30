@@ -1,4 +1,4 @@
 Flask>=3.0,<4
 Flask-SocketIO>=5.3,<6
-simple-websocket>=1.0
-gunicorn
+gunicorn>=22,<24
+simple-websocket>=1.0,<2

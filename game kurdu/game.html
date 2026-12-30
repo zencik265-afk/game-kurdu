@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<a href="/games" class="back">← Oyunlara dön</a><div class="gamebox"><div class="eyebrow">GAME KURDU ARCADE</div>
+{% if slug=='reaction' %}<h1>⚡ Refleks Arenası</h1><p>Başlat'a bas. Alan yeşile döndüğünde hemen tıkla!</p><button class="playarea" id="react">BAŞLAT</button><p id="result" class="result">Hazır mısın?</p>
+{% elif slug=='guess' %}<h1>🔢 Sayı Avı</h1><p>1-100 arasında tuttuğum sayıyı bul.</p><input id="guess" type="number" min="1" max="100" placeholder="Tahminin"><button class="btn" onclick="guess()">Tahmin et</button><p id="result" class="result">İlk tahminini yap.</p><button class="btn ghost" onclick="resetGuess()">Yeniden başlat</button>
+{% else %}<h1>❌ XOX Düellosu</h1><p>Bilgisayara karşı oyna. Sen X'sin.</p><div id="board" class="board"></div><p id="result" class="result"></p><button class="btn ghost" onclick="newBoard()">Yeniden başlat</button>{% endif %}
+</div>{% endblock %}{% block scripts %}<script src="{{url_for('static',filename='games.js')}}"></script>{% endblock %}
